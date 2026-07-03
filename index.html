@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MWS Webstudio – Websites für kleine Betriebe. Deutschlandweit.</title>
+  <meta name="description" content="Moderne Websites für Handwerker, Salons, Cafés und kleine Betriebe – zum Festpreis ab 590 €. Deutschlandweit, persönlich, in 14 Tagen online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #10233f;
+      --navy-deep: #0a1830;
+      --blue: #2563eb;
+      --amber: #f5a524;
+      --paper: #f7f8fb;
+      --line: #e3e7ef;
+      --ink: #16233a;
+      --ink-soft: #5c6b83;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 16px 44px rgba(16, 35, 63, 0.10);
+      --font-head: "Sora", "Segoe UI", sans-serif;
+      --font-body: "Inter", "Segoe UI", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .container { width: min(1150px, 92%); margin: 0 auto; }
+
+    h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.15; }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.09);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    section { padding: 5.5rem 0; }
+    .section-head { max-width: 640px; margin-bottom: 3rem; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 0.8rem; }
+    .section-head p { color: var(--ink-soft); }
+
+    /* ---------- Navigation ---------- */
+    header { position: fixed; inset: 0 0 auto 0; z-index: 100; }
+    /* Hintergrund liegt auf einem Pseudo-Element, damit der Header kein
+       Bezugsrahmen für das position:fixed-Mobilmenü wird */
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(247, 248, 251, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 18px rgba(16, 35, 63, 0.07);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    header.scrolled::before { opacity: 1; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 1.05rem 0; }
+    .logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .logo .mark {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 0.8rem 1.7rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.93rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: var(--navy); transform: translateY(-2px); }
+    .btn-dark { background: var(--navy); }
+    .btn-dark:hover { background: var(--blue); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink) !important;
+      border: 2px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: transparent; }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      position: relative;
+      z-index: 20; /* bleibt über dem offenen Mobilmenü klickbar */
+    }
+    .burger span { width: 26px; height: 2px; background: var(--ink); transition: transform 0.25s, opacity 0.25s; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 9.5rem 0 5rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(37, 99, 235, 0.10), transparent),
+        var(--paper);
+    }
+    .hero h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); max-width: 21ch; margin: 0 auto 1.3rem; }
+    .hero h1 em { font-style: normal; color: var(--blue); }
+    .hero p.lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 58ch; margin: 0 auto 2.3rem; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-trust {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .hero-trust span {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.5rem 1.15rem;
+      font-size: 0.87rem;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(16,35,63,0.05);
+    }
+
+    /* ---------- Referenzen / Demos ---------- */
+    .work { background: var(--white); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+    .work-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .work-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .work-frame {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      background: var(--line);
+    }
+    .work-frame iframe {
+      width: 1280px;
+      height: 880px;
+      border: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+    .work-frame a.overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    .work-body { padding: 1.3rem 1.4rem 1.5rem; }
+    .work-body .tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
+    .work-body h3 { font-size: 1.15rem; margin: 0.25rem 0 0.35rem; }
+    .work-body p { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 0.9rem; }
+    .work-body a.more { font-weight: 600; font-size: 0.92rem; color: var(--blue); text-decoration: none; }
+    .work-body a.more:hover { text-decoration: underline; }
+    .work-note { text-align: center; color: var(--ink-soft); font-size: 0.9rem; margin-top: 2.2rem; }
+
+    /* ---------- Pakete ---------- */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .price-card .badge {
+      position: absolute;
+      top: -0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 0.28rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.2rem; }
+    .price-card .for { color: var(--ink-soft); font-size: 0.88rem; margin-bottom: 1.1rem; }
+    .price-card .price { font-family: var(--font-head); font-size: 2.3rem; font-weight: 800; }
+    .price-card .price small { font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); }
+    .price-card .once { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 1.3rem; }
+    .price-card ul { list-style: none; display: grid; gap: 0.55rem; margin-bottom: 1.8rem; }
+    .price-card ul li { display: flex; gap: 0.6rem; align-items: baseline; font-size: 0.93rem; }
+    .price-card ul li::before { content: "✓"; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+    .price-card .btn { margin-top: auto; text-align: center; }
+
+    /* ---------- Extras / Produkte ---------- */
+    .extras { background: var(--white); }
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+    }
+    .extra {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .extra:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .extra .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.45rem; }
+    .extra h3 { font-size: 1.02rem; }
+    .extra .p { font-family: var(--font-head); font-weight: 800; color: var(--blue); white-space: nowrap; }
+    .extra p.desc { color: var(--ink-soft); font-size: 0.89rem; }
+
+    .care {
+      margin-top: 3rem;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2.2rem 2.4rem;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .care h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .care p { color: rgba(255,255,255,0.75); font-size: 0.93rem; max-width: 52ch; }
+    .care .plans { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .care .plan {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 0.9rem 1.3rem;
+      font-size: 0.88rem;
+    }
+    .care .plan strong { font-family: var(--font-head); font-size: 1.25rem; display: block; color: var(--amber); }
+
+    /* ---------- Ablauf ---------- */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+    .step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.6rem;
+    }
+    .step .num {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue);
+      font-family: var(--font-head);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1.02rem; margin-bottom: 0.4rem; }
+    .step p { color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* ---------- Warum ---------- */
+    .why { background: var(--white); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .why h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 1rem; }
+    .why p { color: var(--ink-soft); margin-bottom: 1rem; }
+    .why-list { list-style: none; display: grid; gap: 1.1rem; }
+    .why-list li {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+    .why-list .ic { font-size: 1.3rem; }
+    .why-list strong { display: block; font-size: 0.97rem; }
+    .why-list span { color: var(--ink-soft); font-size: 0.88rem; }
+
+    /* ---------- Kontakt ---------- */
+    .contact { background: var(--navy-deep); color: var(--white); }
+    .contact .eyebrow { background: rgba(255,255,255,0.1); color: var(--amber); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+    .contact h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 1rem; }
+    .contact p.lead { color: rgba(255,255,255,0.75); margin-bottom: 1.6rem; }
+    .contact .mail {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--amber);
+      text-decoration: none;
+      margin-bottom: 2rem;
+    }
+    .contact .mail:hover { text-decoration: underline; }
+    .contact-facts { list-style: none; display: grid; gap: 0.7rem; }
+    .contact-facts li { display: flex; gap: 0.7rem; align-items: baseline; color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+    .contact-facts li::before { content: "→"; color: var(--amber); }
+
+    .contact-card {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 2.4rem;
+      box-shadow: var(--shadow);
+    }
+    .contact-card h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .contact-card > p { color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 1.4rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--blue); border-color: transparent; }
+    .form-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.8rem; }
+
+    /* ---------- Footer ---------- */
+    footer.site { background: var(--navy-deep); color: rgba(255,255,255,0.55); padding: 0 0 2.2rem; font-size: 0.88rem; }
+    footer.site .container {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer.site a { color: rgba(255,255,255,0.85); text-decoration: none; margin-left: 1.4rem; }
+    footer.site a:hover { color: var(--amber); }
+
+    /* ---------- Scroll-Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .work-grid, .price-grid, .extra-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 720px) {
+      .burger { display: flex; }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--paper);
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.8rem;
+        font-size: 1.2rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      .nav-links.open { transform: none; }
+      .work-grid, .price-grid, .extra-grid, .steps-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 0; }
+      .hero { padding-top: 8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="container nav">
+      <a class="logo" href="#top"><span class="mark">MWS</span> MWS Webstudio</a>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#arbeiten">Arbeiten</a></li>
+        <li><a href="#pakete">Pakete</a></li>
+        <li><a href="#extras">Extras</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
+        <li><a class="btn" href="#kontakt">Kostenloses Erstgespräch</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <span class="eyebrow">Websites für kleine Betriebe · deutschlandweit</span>
+      <h1>Ihre Website. <em>Zum Festpreis.</em> In 14 Tagen online.</h1>
+      <p class="lead">Handwerksbetriebe, Salons, Cafés, Praxen: Sie bekommen eine moderne Website, die Kunden bringt – ohne Agentur-Preise, ohne Fachchinesisch, ohne monatelanges Warten.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#kontakt">Kostenloses Erstgespräch</a>
+        <a class="btn btn-ghost" href="#arbeiten">Beispiele ansehen</a>
+      </div>
+      <div class="hero-trust">
+        <span>✓ Festpreis ab 590 €</span>
+        <span>✓ Fertig in 14 Tagen</span>
+        <span>✓ Deutschlandweit &amp; remote</span>
+        <span>✓ Persönlicher Ansprechpartner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="arbeiten">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Beispiel-Arbeiten</span>
+        <h2>So kann Ihre Website aussehen</h2>
+        <p>Drei Design-Beispiele aus typischen Branchen – klicken Sie sich durch, alle Seiten sind voll funktionsfähig. Ihr Design entsteht individuell für Ihren Betrieb.</p>
+      </div>
+      <div class="work-grid">
+        <div class="work-card reveal">
+          <div class="work-frame">
+            <iframe src="demos/tischlerei-brandt/" title="Beispiel Tischlerei" loading="lazy" tabindex="-1"></iframe>
+            <a class="overlay" href="demos/tischlerei-brandt/" target="_blank" aria-label="Beispiel Tischlerei öffnen"></a>
+          </div>
+          <div class="work-body">
+            <span class="tag">Handwerk</span>
+            <h3>Tischlerei Brandt</h3>
+            <p>Referenzen, Ablauf-Erklärung und Anfrage-Formular – gebaut, um Aufträge zu bringen.</p>
+            <a class="more" href="demos/tischlerei-brandt/" target="_blank">Live ansehen →</a>
+          </div>
+        </div>
+        <div class="work-card reveal">
+          <div class="work-frame">
+            <iframe src="demos/friseur-salon/" title="Beispiel Friseursalon" loading="lazy" tabindex="-1"></iframe>
+            <a class="overlay" href="demos/friseur-salon/" target="_blank" aria-label="Beispiel Friseursalon öffnen"></a>
+          </div>
+          <div class="work-body">
+            <span class="tag">Beauty &amp; Pflege</span>
+            <h3>Salon Marlene</h3>
+            <p>Elegantes Design mit Preisliste, Galerie und Terminanfrage – perfekt für Salons und Studios.</p>
+            <a class="more" href="demos/friseur-salon/" target="_blank">Live ansehen →</a>
+          </div>
+        </div>
+        <div class="work-card reveal">
+          <div class="work-frame">
+            <iframe src="demos/cafe-lotte/" title="Beispiel Café" loading="lazy" tabindex="-1"></iframe>
+            <a class="overlay" href="demos/cafe-lotte/" target="_blank" aria-label="Beispiel Café öffnen"></a>
+          </div>
+          <div class="work-body">
+            <span class="tag">Gastronomie</span>
+            <h3>Café Lotte</h3>
+            <p>Speisekarte, Reservierung und viel Atmosphäre – für Cafés, Restaurants und Bäckereien.</p>
+            <a class="more" href="demos/cafe-lotte/" target="_blank">Live ansehen →</a>
+          </div>
+        </div>
+      </div>
+      <p class="work-note">Ihre Branche ist nicht dabei? Kein Problem – jedes Design entsteht individuell nach Ihrem Betrieb.</p>
+    </div>
+  </section>
+
+  <section id="pakete">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Pakete</span>
+        <h2>Ein Preis. Keine Überraschungen.</h2>
+        <p>Alle Pakete sind Festpreise inklusive Design, Umsetzung, Mobil-Optimierung und persönlicher Abstimmung.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card reveal">
+          <h3>Starter</h3>
+          <p class="for">Für den professionellen ersten Auftritt</p>
+          <div class="price">590 €</div>
+          <p class="once">einmalig, inkl. MwSt.</p>
+          <ul>
+            <li>One-Page-Website (alle Inhalte auf einer Seite)</li>
+            <li>Individuelles Design, keine Baukasten-Vorlage</li>
+            <li>Optimiert für Handy, Tablet &amp; Desktop</li>
+            <li>Kontaktformular &amp; Anfahrt</li>
+            <li>Impressum- &amp; Datenschutz-Seiten eingerichtet</li>
+            <li>1 Korrekturrunde</li>
+          </ul>
+          <a class="btn btn-dark" href="#kontakt">Starter anfragen</a>
+        </div>
+        <div class="price-card featured reveal">
+          <span class="badge">Am beliebtesten</span>
+          <h3>Business</h3>
+          <p class="for">Für Betriebe, die gefunden werden wollen</p>
+          <div class="price">990 €</div>
+          <p class="once">einmalig, inkl. MwSt.</p>
+          <ul>
+            <li>Bis zu 5 Unterseiten (z. B. Leistungen, Team, Referenzen)</li>
+            <li>Alles aus Starter</li>
+            <li>Google-Unternehmensprofil eingerichtet</li>
+            <li>Suchmaschinen-Grundoptimierung (SEO-Basis)</li>
+            <li>Eigene Domain &amp; E-Mail-Adresse eingerichtet</li>
+            <li>2 Korrekturrunden</li>
+          </ul>
+          <a class="btn" href="#kontakt">Business anfragen</a>
+        </div>
+        <div class="price-card reveal">
+          <h3>Premium</h3>
+          <p class="for">Der Rundum-sorglos-Auftritt</p>
+          <div class="price">1.490 €</div>
+          <p class="once">einmalig, inkl. MwSt.</p>
+          <ul>
+            <li>Bis zu 10 Unterseiten</li>
+            <li>Alles aus Business</li>
+            <li>Professionelle Texte für alle Seiten</li>
+            <li>Logo-Auffrischung oder Mini-Branding</li>
+            <li>Online-Terminbuchung oder Reservierung</li>
+            <li>3 Korrekturrunden + Express möglich</li>
+          </ul>
+          <a class="btn btn-dark" href="#kontakt">Premium anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="extras" id="extras">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Extras &amp; Zusatzprodukte</span>
+        <h2>Bausteine, die Sie dazubuchen können</h2>
+        <p>Jedes Extra ist ein Festpreis-Produkt – einmal bezahlt, Ihnen gehört's. Kombinierbar mit jedem Paket, auch nachträglich.</p>
+      </div>
+      <div class="extra-grid">
+        <div class="extra reveal">
+          <div class="top"><h3>Logo &amp; Mini-Branding</h3><span class="p">149 €</span></div>
+          <p class="desc">Modernes Logo plus Farb- und Schriftpaket – damit Visitenkarte, Auto und Website zusammenpassen.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Profi-Texte</h3><span class="p">179 €</span></div>
+          <p class="desc">Alle Website-Texte geschrieben und auf Ihre Kunden zugeschnitten – Sie liefern nur Stichpunkte.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Google-Unternehmensprofil</h3><span class="p">129 €</span></div>
+          <p class="desc">Einrichtung &amp; Optimierung Ihres Google-Eintrags – damit Sie bei „Friseur in der Nähe" auftauchen.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Online-Terminbuchung</h3><span class="p">149 €</span></div>
+          <p class="desc">Kunden buchen Termine direkt auf Ihrer Website – weniger Telefon, weniger Zettelwirtschaft.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Speisekarte / Preisliste</h3><span class="p">99 €</span></div>
+          <p class="desc">Ihre Karte als schöne Webseite plus druckfertiges PDF – Änderungen in Minuten statt Neudruck.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Social-Media-Startpaket</h3><span class="p">149 €</span></div>
+          <p class="desc">10 fertige Post-Vorlagen im Design Ihrer Website – für Instagram und Facebook, zum Selbstbefüllen.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Zweite Sprache</h3><span class="p">199 €</span></div>
+          <p class="desc">Ihre komplette Website zusätzlich auf Englisch (oder einer anderen Sprache) – gut für Touristik-Regionen.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>SEO-Boost</h3><span class="p">199 €</span></div>
+          <p class="desc">Vertiefte Suchmaschinen-Optimierung: Schlüsselbegriffe, lokale Suche, Ladezeit-Feinschliff.</p>
+        </div>
+        <div class="extra reveal">
+          <div class="top"><h3>Express-Lieferung</h3><span class="p">199 €</span></div>
+          <p class="desc">Ihre Website in 7 statt 14 Tagen online – wenn's mal schnell gehen muss.</p>
+        </div>
+      </div>
+
+      <div class="care reveal">
+        <div>
+          <h3>Optional: Pflege &amp; Betreuung</h3>
+          <p>Wer möchte, gibt die Technik komplett ab: Hosting, Updates, kleine Änderungen und ein monatlicher Gesundheits-Check – kündbar jeden Monat.</p>
+        </div>
+        <div class="plans">
+          <div class="plan"><strong>29 €/Monat</strong>Hosting, Pflege &amp; kleine Änderungen</div>
+          <div class="plan"><strong>49 €/Monat</strong>+ monatliche Inhalts-Updates &amp; Vorrang-Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">So läuft's ab</span>
+        <h2>Von der Anfrage bis online – in 4 Schritten</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <h3>Kostenloses Erstgespräch</h3>
+          <p>15–30 Minuten am Telefon oder per Video: Was brauchen Sie, was nicht? Sie bekommen eine ehrliche Empfehlung.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <h3>Festpreis-Angebot</h3>
+          <p>Innerhalb von 2 Tagen erhalten Sie Ihr Angebot – Paket plus gewünschte Extras, alles schwarz auf weiß.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <h3>Design &amp; Umsetzung</h3>
+          <p>Sie liefern Fotos und Stichpunkte, ich baue. Nach wenigen Tagen sehen Sie den ersten Entwurf und geben Feedback.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">4</div>
+          <h3>Online in 14 Tagen</h3>
+          <p>Website geht live, Sie bekommen alles übergeben – inklusive kurzer Einweisung, wie Sie Texte selbst ändern können.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container why-grid">
+      <div class="reveal">
+        <span class="eyebrow">Warum MWS Webstudio?</span>
+        <h2>Agentur-Qualität ohne Agentur-Preise</h2>
+        <p>Große Agenturen rechnen für dieselbe Website schnell 3.000–8.000 € ab – weil Meetings, Projektleiter und Büros mitbezahlt werden. Ich arbeite schlank, mit modernsten Werkzeugen, und gebe den Vorteil direkt an Sie weiter.</p>
+        <p>Sie sprechen von Anfang bis Ende mit einer Person, die Ihr Projekt wirklich kennt – nicht mit einem Ticketsystem.</p>
+      </div>
+      <ul class="why-list reveal">
+        <li><span class="ic">💶</span><div><strong>Echte Festpreise</strong><span>Der Preis im Angebot ist der Preis auf der Rechnung. Immer.</span></div></li>
+        <li><span class="ic">⚡</span><div><strong>Moderne Technik</strong><span>Schnelle Ladezeiten, sicheres Hosting, kein veralteter Baukasten.</span></div></li>
+        <li><span class="ic">🗣️</span><div><strong>Klartext statt Fachchinesisch</strong><span>Sie müssen nichts von Technik verstehen – das ist mein Job.</span></div></li>
+        <li><span class="ic">🤝</span><div><strong>Alles gehört Ihnen</strong><span>Domain, Website, Zugänge – Sie sind nie an mich gebunden.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Lassen Sie uns über Ihre Website sprechen</h2>
+        <p class="lead">Unverbindlich und kostenlos: Schildern Sie kurz Ihren Betrieb und was Sie sich wünschen – Sie bekommen innerhalb von 24 Stunden eine Antwort.</p>
+        <a class="mail" href="mailto:maxschmidt2603@gmail.com">maxschmidt2603@gmail.com</a>
+        <ul class="contact-facts">
+          <li>Antwort innerhalb von 24 Stunden</li>
+          <li>Erstgespräch kostenlos &amp; unverbindlich</li>
+          <li>Deutschlandweit – alles läuft bequem per Telefon, Video &amp; E-Mail</li>
+        </ul>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Projekt anfragen</h3>
+        <p>Je mehr Sie schreiben, desto konkreter kann ich antworten.</p>
+        <form name="anfrage" method="POST" data-netlify="true" onsubmit="if(!this.hasAttribute('data-netlify-live')){event.preventDefault(); alert('Formular wird nach dem Netlify-Deployment automatisch aktiv.');}">
+          <input type="hidden" name="form-name" value="anfrage">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Ihr Name" required>
+          </div>
+          <div class="field">
+            <label for="mail">E-Mail oder Telefon</label>
+            <input id="mail" name="kontakt" type="text" placeholder="So erreiche ich Sie" required>
+          </div>
+          <div class="field">
+            <label for="betrieb">Ihr Betrieb</label>
+            <input id="betrieb" name="betrieb" type="text" placeholder="z. B. Tischlerei in Lüneburg">
+          </div>
+          <div class="field">
+            <label for="paket">Interessantes Paket</label>
+            <select id="paket" name="paket">
+              <option>Noch unsicher – bitte beraten</option>
+              <option>Starter (590 €)</option>
+              <option>Business (990 €)</option>
+              <option>Premium (1.490 €)</option>
+              <option>Nur Extras / etwas anderes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Ihre Nachricht</label>
+            <textarea id="msg" name="nachricht" rows="3" placeholder="Was soll Ihre Website können? Gibt es schon eine alte Seite?"></textarea>
+          </div>
+          <button class="btn" type="submit" style="width:100%">Anfrage senden</button>
+          <p class="form-note">Mit dem Absenden stimmen Sie der Datenschutzerklärung zu.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="container">
+      <div>© 2026 MWS Webstudio · Websites für kleine Betriebe</div>
+      <div>
+        <a href="#" onclick="alert('Platzhalter: Hier kommt dein Impressum rein (Pflicht vor Veröffentlichung!).');return false;">Impressum</a>
+        <a href="#" onclick="alert('Platzhalter: Hier kommt deine Datenschutzerklärung rein (Pflicht vor Veröffentlichung!).');return false;">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky-Header einfärben, sobald gescrollt wird
+    const header = document.getElementById('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+    // Mobiles Menü
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.classList.remove('open');
+      })
+    );
+
+    // Sanftes Einblenden beim Scrollen
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Demo-Vorschauen: 1280px-Seiten in die Kartenbreite skalieren
+    function scaleFrames() {
+      document.querySelectorAll('.work-frame').forEach(frame => {
+        const iframe = frame.querySelector('iframe');
+        iframe.style.transform = 'scale(' + (frame.clientWidth / 1280) + ')';
+      });
+    }
+    addEventListener('resize', scaleFrames);
+    addEventListener('load', scaleFrames);
+    scaleFrames();
+  </script>
+</body>
+</html>

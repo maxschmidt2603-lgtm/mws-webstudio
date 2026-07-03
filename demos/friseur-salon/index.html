@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon Marlene – Ihr Friseur in Hamburg-Eppendorf</title>
+  <meta name="description" content="Salon Marlene in Hamburg-Eppendorf: moderne Schnitte, Colorationen und Typberatung. Jetzt Termin vereinbaren – auch online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #2b2523;
+      --ink-soft: #6b615c;
+      --cream: #faf6f1;
+      --sand: #f0e7dc;
+      --gold: #b08d57;
+      --gold-dark: #96744a;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 18px 45px rgba(43, 37, 35, 0.12);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Jost", "Segoe UI", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    section { padding: 5.5rem 0; }
+    .section-head { max-width: 620px; margin-bottom: 3rem; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 0.8rem; }
+    .section-head p { color: var(--ink-soft); }
+
+    /* ---------- Navigation ---------- */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    /* Hintergrund/Blur liegt auf einem Pseudo-Element, damit der Header kein
+       Bezugsrahmen für das position:fixed-Mobilmenü wird */
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(250, 246, 241, 0.94);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    header.scrolled::before { opacity: 1; }
+    header.scrolled { box-shadow: 0 2px 20px rgba(43, 37, 35, 0.08); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--white) !important;
+      padding: 0.75rem 1.7rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--gold-dark); transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); }
+    .btn-gold:hover { background: var(--gold-dark); }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      position: relative;
+      z-index: 20; /* bleibt über dem offenen Mobilmenü klickbar */
+    }
+    .burger span {
+      width: 26px; height: 2px;
+      background: var(--ink);
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 8rem 0 4rem;
+      background:
+        linear-gradient(100deg, rgba(250,246,241,0.96) 38%, rgba(250,246,241,0.55) 62%, rgba(250,246,241,0.15)),
+        radial-gradient(ellipse at 78% 30%, #d9c3a5 0%, #c4a377 35%, #8a6b45 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(420px, 34vw);
+      aspect-ratio: 3 / 4;
+      border-radius: 210px 210px var(--radius) var(--radius);
+      background:
+        linear-gradient(rgba(43,37,35,0.08), rgba(43,37,35,0.08)),
+        url("https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=70") center/cover,
+        linear-gradient(160deg, #c9ab84, #7d5f3d);
+      box-shadow: var(--shadow);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 590px; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold-dark); }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--ink-soft);
+      max-width: 46ch;
+      margin-bottom: 2.2rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .hero-note { margin-top: 2.6rem; display: flex; gap: 2.4rem; flex-wrap: wrap; }
+    .hero-note div strong { display: block; font-family: var(--font-display); font-size: 1.5rem; }
+    .hero-note div span { font-size: 0.85rem; color: var(--ink-soft); }
+
+    /* ---------- Leistungen ---------- */
+    .services { background: var(--white); }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 2rem 1.8rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .card .icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1rem; }
+    .card .price { font-weight: 500; color: var(--gold-dark); letter-spacing: 0.04em; font-size: 0.92rem; }
+
+    /* ---------- Über uns ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      background:
+        url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=70") center/cover,
+        linear-gradient(150deg, #d8c3a6, #8a6b45);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.4rem;
+      right: -1rem;
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.5rem;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      line-height: 1.3;
+      box-shadow: var(--shadow);
+    }
+    .about-badge strong { font-size: 1.7rem; color: var(--gold); display: block; }
+    .about-text h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.1rem; }
+    .about-text p { color: var(--ink-soft); margin-bottom: 1rem; }
+    .about-list { list-style: none; margin: 1.5rem 0 2rem; display: grid; gap: 0.7rem; }
+    .about-list li { display: flex; gap: 0.7rem; align-items: baseline; }
+    .about-list li::before { content: "✦"; color: var(--gold); font-size: 0.8rem; }
+
+    /* ---------- Galerie ---------- */
+    .gallery { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 180px;
+      gap: 1rem;
+    }
+    .gallery-grid > div {
+      border-radius: var(--radius);
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.3s;
+    }
+    .gallery-grid > div:hover { transform: scale(1.025); }
+    .g1 { grid-row: span 2; background-image: url("https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=700&q=70"), linear-gradient(150deg,#d8c3a6,#8a6b45); }
+    .g2 { background-image: url("https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=70"), linear-gradient(150deg,#e3d2bb,#a07f52); }
+    .g3 { background-image: url("https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=70"), linear-gradient(150deg,#cdb290,#75593a); }
+    .g4 { grid-row: span 2; background-image: url("https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=70"), linear-gradient(150deg,#d8c3a6,#8a6b45); }
+    .g5 { background-image: url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=70"), linear-gradient(150deg,#e3d2bb,#a07f52); }
+    .g6 { background-image: url("https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=700&q=70"), linear-gradient(150deg,#cdb290,#75593a); }
+
+    /* ---------- Stimmen ---------- */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .quote {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 8px 30px rgba(43,37,35,0.06);
+    }
+    .quote .stars { color: var(--gold); letter-spacing: 0.15em; margin-bottom: 0.9rem; }
+    .quote p { font-style: italic; color: var(--ink-soft); margin-bottom: 1.1rem; }
+    .quote footer { font-weight: 500; font-size: 0.92rem; }
+
+    /* ---------- Kontakt ---------- */
+    .contact { background: var(--ink); color: var(--cream); }
+    .contact .eyebrow { color: var(--gold); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+    }
+    .contact h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+    .contact p.lead { color: rgba(250,246,241,0.75); margin-bottom: 2rem; }
+    .info-list { list-style: none; display: grid; gap: 1.3rem; }
+    .info-list li { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-list .icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(176,141,87,0.18);
+      display: grid; place-items: center;
+    }
+    .info-list strong { display: block; font-weight: 500; }
+    .info-list span { color: rgba(250,246,241,0.7); font-size: 0.95rem; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; font-size: 0.95rem; }
+    .hours-table td { padding: 0.45rem 0; border-bottom: 1px solid rgba(250,246,241,0.12); color: rgba(250,246,241,0.85); }
+    .hours-table td:last-child { text-align: right; }
+    .contact-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 2.4rem;
+      box-shadow: var(--shadow);
+      align-self: start;
+    }
+    .contact-card h3 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .contact-card > p { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1.4rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #ddd2c4;
+      border-radius: 10px;
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+    .form-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.8rem; }
+
+    /* ---------- Footer ---------- */
+    footer.site {
+      background: #211d1b;
+      color: rgba(250,246,241,0.65);
+      padding: 2.2rem 0;
+      font-size: 0.88rem;
+    }
+    footer.site .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    footer.site a { color: rgba(250,246,241,0.85); text-decoration: none; margin-left: 1.4rem; }
+    footer.site a:hover { color: var(--gold); }
+
+    /* ---------- Scroll-Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+      .hero::after { display: none; }
+    }
+    @media (max-width: 720px) {
+      .burger { display: flex; }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--cream);
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.8rem;
+        font-size: 1.2rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      .nav-links.open { transform: none; }
+      .nav { position: relative; z-index: 10; }
+      section { padding: 4rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="container nav">
+      <a class="logo" href="#top">Salon <span>Marlene</span></a>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#stimmen">Stimmen</a></li>
+        <li><a class="btn btn-gold" href="#kontakt">Termin buchen</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow">Friseursalon in Hamburg-Eppendorf</span>
+        <h1>Haare, die <em>Geschichten</em> erzählen.</h1>
+        <p>Ob präziser Schnitt, sanfte Balayage oder komplette Typveränderung – bei uns nehmen wir uns Zeit für Sie. Seit 2012 im Herzen von Eppendorf.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#kontakt">Jetzt Termin vereinbaren</a>
+          <a class="btn" style="background:transparent;color:var(--ink) !important;border:1px solid var(--ink);" href="#leistungen">Preise ansehen</a>
+        </div>
+        <div class="hero-note">
+          <div><strong>12+</strong><span>Jahre Erfahrung</span></div>
+          <div><strong>4,9 ★</strong><span>bei 180 Bewertungen</span></div>
+          <div><strong>100 %</strong><span>vegane Pflegeprodukte</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="leistungen">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Unsere Leistungen</span>
+        <h2>Handwerk trifft Gefühl</h2>
+        <p>Faire, transparente Preise – ohne versteckte Zuschläge. Jede Behandlung beginnt mit einer persönlichen Beratung.</p>
+      </div>
+      <div class="service-grid">
+        <div class="card reveal">
+          <div class="icon">✂️</div>
+          <h3>Schnitt &amp; Styling</h3>
+          <p>Waschen, Schneiden, Föhnen – abgestimmt auf Ihren Typ und Ihren Alltag.</p>
+          <div class="price">ab 42 €</div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎨</div>
+          <h3>Farbe &amp; Balayage</h3>
+          <p>Natürliche Verläufe, brillante Farben, schonende Techniken mit veganen Produkten.</p>
+          <div class="price">ab 79 €</div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">💍</div>
+          <h3>Braut &amp; Event</h3>
+          <p>Hochstecken, Styling und Probetermin für Ihren großen Tag – auch bei Ihnen vor Ort.</p>
+          <div class="price">ab 120 €</div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🧔</div>
+          <h3>Herren &amp; Bart</h3>
+          <p>Klassischer Herrenschnitt, moderne Fades und präzise Bartpflege.</p>
+          <div class="price">ab 28 €</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber-uns">
+    <div class="container about-grid">
+      <div class="about-img reveal">
+        <div class="about-badge"><strong>seit 2012</strong>in Eppendorf</div>
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">Über uns</span>
+        <h2>Ein Salon, der sich wie Zuhause anfühlt</h2>
+        <p>Marlene Petersen eröffnete den Salon 2012 mit einer einfachen Idee: Friseurbesuche sollten sich nicht nach Fließband anfühlen. Heute sorgt unser vierköpfiges Team dafür, dass Sie entspannt ankommen – und strahlend gehen.</p>
+        <ul class="about-list">
+          <li>Persönliche Typberatung bei jedem Besuch</li>
+          <li>Ausschließlich vegane &amp; tierversuchsfreie Produkte</li>
+          <li>Faire Preise, transparente Abläufe</li>
+          <li>Kaffee, Tee und gute Gespräche inklusive</li>
+        </ul>
+        <a class="btn" href="#kontakt">Lernen Sie uns kennen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="galerie">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Galerie</span>
+        <h2>Einblicke in unseren Salon</h2>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="g1"></div>
+        <div class="g2"></div>
+        <div class="g3"></div>
+        <div class="g4"></div>
+        <div class="g5"></div>
+        <div class="g6"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stimmen">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kundenstimmen</span>
+        <h2>Was unsere Kundinnen und Kunden sagen</h2>
+      </div>
+      <div class="quote-grid">
+        <div class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>„Endlich ein Salon, in dem wirklich zugehört wird. Meine Balayage sieht nach acht Wochen noch immer top aus."</p>
+          <footer>— Annika R.</footer>
+        </div>
+        <div class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>„Bester Herrenschnitt in Eppendorf. Termin online gebucht, keine Wartezeit, faire Preise."</p>
+          <footer>— Jonas K.</footer>
+        </div>
+        <div class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>„Das Team hat mein Brautstyling perfekt gemacht – inklusive Probetermin. Absolute Empfehlung!"</p>
+          <footer>— Miriam &amp; Tobias</footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Kontakt &amp; Termine</span>
+        <h2>Wir freuen uns auf Sie</h2>
+        <p class="lead">Rufen Sie an, schreiben Sie uns oder nutzen Sie das Formular – wir melden uns innerhalb eines Werktags zurück.</p>
+        <ul class="info-list">
+          <li>
+            <div class="icon">📍</div>
+            <div><strong>Adresse</strong><span>Musterstraße 12, 20249 Hamburg-Eppendorf</span></div>
+          </li>
+          <li>
+            <div class="icon">📞</div>
+            <div><strong>Telefon</strong><span>040 / 123 456 78</span></div>
+          </li>
+          <li>
+            <div class="icon">🕐</div>
+            <div style="flex:1">
+              <strong>Öffnungszeiten</strong>
+              <table class="hours-table">
+                <tr><td>Di – Fr</td><td>09:00 – 18:30</td></tr>
+                <tr><td>Samstag</td><td>09:00 – 14:00</td></tr>
+                <tr><td>So &amp; Mo</td><td>geschlossen</td></tr>
+              </table>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Termin anfragen</h3>
+        <p>Unverbindlich – wir bestätigen Ihren Wunschtermin per Telefon oder E-Mail.</p>
+        <form onsubmit="event.preventDefault(); alert('Demo-Website: Hier würde Ihre Anfrage versendet.');">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Ihr Name" required>
+          </div>
+          <div class="field">
+            <label for="mail">E-Mail oder Telefon</label>
+            <input id="mail" type="text" placeholder="So erreichen wir Sie" required>
+          </div>
+          <div class="field">
+            <label for="service">Gewünschte Leistung</label>
+            <select id="service">
+              <option>Schnitt &amp; Styling</option>
+              <option>Farbe &amp; Balayage</option>
+              <option>Braut &amp; Event</option>
+              <option>Herren &amp; Bart</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Nachricht (optional)</label>
+            <textarea id="msg" rows="3" placeholder="Wunschtermin, Fragen …"></textarea>
+          </div>
+          <button class="btn btn-gold" type="submit" style="width:100%">Anfrage senden</button>
+          <p class="form-note">Mit dem Absenden stimmen Sie unserer Datenschutzerklärung zu.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="container">
+      <div>© 2026 Salon Marlene · Demo-Website</div>
+      <div>
+        <a href="#" onclick="alert('Platzhalter: Hier steht später das Impressum.');return false;">Impressum</a>
+        <a href="#" onclick="alert('Platzhalter: Hier steht später die Datenschutzerklärung.');return false;">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky-Header einfärben, sobald gescrollt wird
+    const header = document.getElementById('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+    // Mobiles Menü
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.classList.remove('open');
+      })
+    );
+
+    // Sanftes Einblenden beim Scrollen
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tischlerei Brandt – Möbel & Innenausbau aus Lüneburg</title>
+  <meta name="description" content="Tischlerei Brandt in Lüneburg: Möbel nach Maß, Innenausbau, Fenster & Türen. Meisterbetrieb seit 1987. Jetzt unverbindlich anfragen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pine: #1e3329;
+      --pine-deep: #14231c;
+      --wood: #b5854e;
+      --wood-light: #d3a86f;
+      --paper: #f4f1ea;
+      --line: #ddd6c8;
+      --ink: #21251f;
+      --ink-soft: #5d6357;
+      --white: #ffffff;
+      --font-head: "Archivo", "Arial Black", sans-serif;
+      --font-body: "Inter", "Segoe UI", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--wood);
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--wood); }
+
+    section { padding: 5.5rem 0; }
+    .section-head { max-width: 640px; margin-bottom: 3rem; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 0.9rem; }
+    .section-head p { color: var(--ink-soft); }
+
+    /* ---------- Navigation ---------- */
+    header { position: fixed; inset: 0 0 auto 0; z-index: 100; }
+    /* Hintergrund liegt auf einem Pseudo-Element, damit der Header kein
+       Bezugsrahmen für das position:fixed-Mobilmenü wird */
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(244, 241, 234, 0.96);
+      border-bottom: 1px solid var(--line);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    header.scrolled::before { opacity: 1; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo .mark {
+      width: 34px; height: 34px;
+      background: var(--pine);
+      color: var(--wood-light);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .nav-links { display: flex; gap: 2.1rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--wood); }
+
+    .btn {
+      display: inline-block;
+      background: var(--pine);
+      color: var(--white) !important;
+      padding: 0.8rem 1.8rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--wood); }
+    .btn-wood { background: var(--wood); }
+    .btn-wood:hover { background: var(--pine); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink) !important;
+      border: 2px solid var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--paper) !important; }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      position: relative;
+      z-index: 20; /* bleibt über dem offenen Mobilmenü klickbar */
+    }
+    .burger span { width: 26px; height: 2px; background: var(--ink); transition: transform 0.25s, opacity 0.25s; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      padding: 8rem 0 5rem;
+      color: var(--paper);
+      background:
+        linear-gradient(rgba(20, 35, 28, 0.55), rgba(20, 35, 28, 0.82)),
+        url("https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1600&q=70") center/cover,
+        linear-gradient(160deg, #2c4335, #14231c);
+    }
+    .hero-inner { max-width: 720px; }
+    .hero .eyebrow { color: var(--wood-light); }
+    .hero .eyebrow::before { background: var(--wood-light); }
+    .hero h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); margin-bottom: 1.3rem; }
+    .hero h1 span { color: var(--wood-light); }
+    .hero p { font-size: 1.1rem; color: rgba(244,241,234,0.85); max-width: 54ch; margin-bottom: 2.2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-actions .btn-outline { color: var(--paper) !important; border-color: var(--paper); }
+    .hero-actions .btn-outline:hover { background: var(--paper); color: var(--ink) !important; }
+
+    .hero-stats {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(244,241,234,0.25);
+    }
+    .hero-stats div { padding: 1.4rem 2.6rem 0 0; margin-right: 2.6rem; }
+    .hero-stats strong { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--wood-light); display: block; }
+    .hero-stats span { font-size: 0.85rem; color: rgba(244,241,234,0.7); }
+
+    /* ---------- Leistungen ---------- */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 2.1rem 1.9rem;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(30, 51, 41, 0.13); }
+    .card .num {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--wood);
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--ink-soft); font-size: 0.94rem; }
+
+    /* ---------- Projekte ---------- */
+    .projects { background: var(--white); }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .project {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+    .project::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(20,35,28,0) 55%, rgba(20,35,28,0.85));
+    }
+    .project figcaption {
+      position: absolute;
+      left: 1.3rem; right: 1.3rem; bottom: 1.2rem;
+      z-index: 2;
+      color: var(--paper);
+      font-size: 0.95rem;
+    }
+    .project figcaption strong { font-family: var(--font-head); text-transform: uppercase; font-size: 1.02rem; display: block; }
+    .project figcaption span { color: rgba(244,241,234,0.75); font-size: 0.82rem; }
+    .p1 { background-image: url("https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=800&q=70"), linear-gradient(160deg,#8a6b45,#3a2f22); }
+    .p2 { background-image: url("https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=800&q=70"), linear-gradient(160deg,#6f5636,#2c2317); }
+    .p3 { background-image: url("https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=70"), linear-gradient(160deg,#9c7c52,#463a28); }
+
+    /* ---------- Ablauf ---------- */
+    .steps { background: var(--pine); color: var(--paper); }
+    .steps .eyebrow { color: var(--wood-light); }
+    .steps .eyebrow::before { background: var(--wood-light); }
+    .steps .section-head p { color: rgba(244,241,234,0.75); }
+    .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .step { border-top: 2px solid rgba(244,241,234,0.25); padding-top: 1.4rem; }
+    .step strong {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 2.4rem;
+      color: var(--wood-light);
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .step h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .step p { color: rgba(244,241,234,0.75); font-size: 0.94rem; }
+
+    /* ---------- Über uns ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img {
+      aspect-ratio: 4 / 5;
+      background:
+        url("https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=70") center/cover,
+        linear-gradient(160deg, #8a6b45, #3a2f22);
+      box-shadow: 14px 14px 0 var(--wood);
+    }
+    .about-text h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+    .about-text p { color: var(--ink-soft); margin-bottom: 1rem; }
+    .about-list { list-style: none; margin: 1.4rem 0 2rem; display: grid; gap: 0.7rem; }
+    .about-list li { display: flex; gap: 0.7rem; align-items: baseline; }
+    .about-list li::before { content: "▪"; color: var(--wood); }
+
+    /* ---------- Kontakt ---------- */
+    .contact { background: var(--white); border-top: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; }
+    .contact h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+    .contact p.lead { color: var(--ink-soft); margin-bottom: 2rem; }
+    .info-list { list-style: none; display: grid; gap: 1.2rem; }
+    .info-list li { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-list .icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+    }
+    .info-list strong { display: block; font-weight: 500; }
+    .info-list span { color: var(--ink-soft); font-size: 0.95rem; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 0.4rem; font-size: 0.95rem; }
+    .hours-table td { padding: 0.4rem 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+    .hours-table td:last-child { text-align: right; }
+
+    .contact-card { background: var(--paper); border: 1px solid var(--line); padding: 2.3rem; align-self: start; }
+    .contact-card h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    .contact-card > p { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1.4rem; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--wood); border-color: transparent; }
+    .form-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.8rem; }
+
+    /* ---------- Footer ---------- */
+    footer.site { background: var(--pine-deep); color: rgba(244,241,234,0.65); padding: 2.2rem 0; font-size: 0.88rem; }
+    footer.site .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    footer.site a { color: rgba(244,241,234,0.9); text-decoration: none; margin-left: 1.4rem; }
+    footer.site a:hover { color: var(--wood-light); }
+
+    /* ---------- Scroll-Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .step-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .about-img { box-shadow: 8px 8px 0 var(--wood); }
+    }
+    @media (max-width: 720px) {
+      .burger { display: flex; }
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: var(--paper);
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.8rem;
+        font-size: 1.2rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      .nav-links.open { transform: none; }
+      .project-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 0; }
+      .hero-stats div { padding-right: 1.6rem; margin-right: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="container nav">
+      <a class="logo" href="#top"><span class="mark">TB</span> Tischlerei Brandt</a>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#projekte">Projekte</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a class="btn btn-wood" href="#kontakt">Anfrage stellen</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <span class="eyebrow">Meisterbetrieb in Lüneburg · seit 1987</span>
+      <h1>Holz, das <span>bleibt.</span></h1>
+      <p>Möbel nach Maß, Innenausbau und Reparaturen – geplant mit Ihnen, gefertigt in unserer Werkstatt, montiert vom eigenen Team. Ehrliches Handwerk ohne Umwege.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wood" href="#kontakt">Unverbindlich anfragen</a>
+        <a class="btn btn-outline" href="#projekte">Projekte ansehen</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>37</strong><span>Jahre Erfahrung</span></div>
+        <div><strong>6</strong><span>Mitarbeiter, davon 2 Meister</span></div>
+        <div><strong>500+</strong><span>umgesetzte Projekte</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leistungen">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Leistungen</span>
+        <h2>Was wir für Sie bauen</h2>
+        <p>Vom ersten Aufmaß bis zur Endmontage – alles aus einer Hand, mit Festpreis-Angebot vorab.</p>
+      </div>
+      <div class="service-grid">
+        <div class="card reveal">
+          <span class="num">01</span>
+          <h3>Möbel nach Maß</h3>
+          <p>Einbauschränke, Regale, Küchen und Sideboards – millimetergenau für Ihre Räume gefertigt.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">02</span>
+          <h3>Innenausbau</h3>
+          <p>Türen, Wandverkleidungen, Treppen und Böden – wir machen aus Räumen Lieblingsorte.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">03</span>
+          <h3>Fenster &amp; Türen</h3>
+          <p>Neubau, Austausch und Reparatur – energieeffizient und passend zum Charakter Ihres Hauses.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">04</span>
+          <h3>Reparatur &amp; Restaurierung</h3>
+          <p>Wir retten, was Ihnen lieb ist: vom knarrenden Dielenboden bis zum Erbstück-Schrank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projekte">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Referenzen</span>
+        <h2>Ausgewählte Projekte</h2>
+      </div>
+      <div class="project-grid reveal">
+        <figure class="project p1">
+          <figcaption><strong>Wohnraum-Ausbau</strong><span>Privathaus, Lüneburg · 2025</span></figcaption>
+        </figure>
+        <figure class="project p2">
+          <figcaption><strong>Innenausbau Altbau</strong><span>Stadtvilla, Winsen · 2024</span></figcaption>
+        </figure>
+        <figure class="project p3">
+          <figcaption><strong>Möbel-Restaurierung</strong><span>Einzelstück, Hamburg · 2025</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="ablauf">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">So läuft's ab</span>
+        <h2>In drei Schritten zum fertigen Stück</h2>
+        <p>Transparent von Anfang an – Sie wissen immer, woran Sie sind.</p>
+      </div>
+      <div class="step-grid">
+        <div class="step reveal">
+          <strong>1</strong>
+          <h3>Beratung &amp; Aufmaß</h3>
+          <p>Wir kommen zu Ihnen, hören zu, messen aus – und beraten ehrlich, was sinnvoll ist und was nicht.</p>
+        </div>
+        <div class="step reveal">
+          <strong>2</strong>
+          <h3>Festpreis-Angebot</h3>
+          <p>Innerhalb einer Woche erhalten Sie ein verbindliches Angebot mit Skizze. Keine versteckten Kosten.</p>
+        </div>
+        <div class="step reveal">
+          <strong>3</strong>
+          <h3>Fertigung &amp; Montage</h3>
+          <p>Gefertigt in unserer Werkstatt, montiert zum vereinbarten Termin – besenrein übergeben.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber-uns">
+    <div class="container about-grid">
+      <div class="about-img reveal"></div>
+      <div class="about-text reveal">
+        <span class="eyebrow">Über uns</span>
+        <h2>Handwerk in zweiter Generation</h2>
+        <p>1987 von Heinrich Brandt gegründet, führt heute sein Sohn Jan Brandt den Betrieb – mit demselben Anspruch: Arbeit, hinter der man stehen kann. Unsere sechsköpfige Mannschaft verbindet klassisches Tischlerhandwerk mit moderner CNC-Fertigung.</p>
+        <ul class="about-list">
+          <li>Meisterbetrieb &amp; Ausbildungsbetrieb der Handwerkskammer</li>
+          <li>Holz aus zertifizierter, regionaler Forstwirtschaft</li>
+          <li>Festpreis-Garantie und verbindliche Termine</li>
+          <li>5 Jahre Gewährleistung auf alle Eigenfertigungen</li>
+        </ul>
+        <a class="btn" href="#kontakt">Jetzt Kontakt aufnehmen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Erzählen Sie uns von Ihrem Projekt</h2>
+        <p class="lead">Anruf, E-Mail oder Formular – wir melden uns innerhalb von zwei Werktagen mit einer ersten Einschätzung.</p>
+        <ul class="info-list">
+          <li>
+            <div class="icon">📍</div>
+            <div><strong>Werkstatt</strong><span>Am Handwerkerhof 3, 21335 Lüneburg</span></div>
+          </li>
+          <li>
+            <div class="icon">📞</div>
+            <div><strong>Telefon</strong><span>04131 / 98 76 54</span></div>
+          </li>
+          <li>
+            <div class="icon">🕐</div>
+            <div style="flex:1">
+              <strong>Öffnungszeiten Werkstatt</strong>
+              <table class="hours-table">
+                <tr><td>Mo – Do</td><td>07:00 – 16:30</td></tr>
+                <tr><td>Freitag</td><td>07:00 – 13:00</td></tr>
+                <tr><td>Sa &amp; So</td><td>geschlossen</td></tr>
+              </table>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Projektanfrage</h3>
+        <p>Je mehr Sie uns verraten, desto schneller können wir einschätzen und anbieten.</p>
+        <form onsubmit="event.preventDefault(); alert('Demo-Website: Hier würde Ihre Anfrage versendet.');">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Ihr Name" required>
+          </div>
+          <div class="field">
+            <label for="mail">E-Mail oder Telefon</label>
+            <input id="mail" type="text" placeholder="So erreichen wir Sie" required>
+          </div>
+          <div class="field">
+            <label for="service">Worum geht es?</label>
+            <select id="service">
+              <option>Möbel nach Maß</option>
+              <option>Innenausbau</option>
+              <option>Fenster &amp; Türen</option>
+              <option>Reparatur / Restaurierung</option>
+              <option>Etwas anderes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Ihr Projekt</label>
+            <textarea id="msg" rows="3" placeholder="Was soll entstehen? Maße, Zeitrahmen, Ideen …"></textarea>
+          </div>
+          <button class="btn btn-wood" type="submit" style="width:100%">Anfrage senden</button>
+          <p class="form-note">Mit dem Absenden stimmen Sie unserer Datenschutzerklärung zu.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="container">
+      <div>© 2026 Tischlerei Brandt · Demo-Website</div>
+      <div>
+        <a href="#" onclick="alert('Platzhalter: Hier steht später das Impressum.');return false;">Impressum</a>
+        <a href="#" onclick="alert('Platzhalter: Hier steht später die Datenschutzerklärung.');return false;">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky-Header einfärben, sobald gescrollt wird
+    const header = document.getElementById('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+    // Mobiles Menü
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.classList.remove('open');
+      })
+    );
+
+    // Sanftes Einblenden beim Scrollen
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting && e.target.classList.add('visible'));
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
